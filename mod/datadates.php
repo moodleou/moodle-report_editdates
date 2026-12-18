@@ -21,9 +21,7 @@
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_data_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_data_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -42,33 +40,41 @@ class report_editdates_mod_data_date_extractor
             'timeavailablefrom' => new report_editdates_date_setting(
                 get_string('availablefromdate', 'data'),
                 $data->timeavailablefrom,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
             'timeavailableto' => new report_editdates_date_setting(
                 get_string('availabletodate', 'data'),
                 $data->timeavailableto,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
             'timeviewfrom' => new report_editdates_date_setting(
                 get_string('viewfromdate', 'data'),
                 $data->timeviewfrom,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
             'timeviewto' => new report_editdates_date_setting(
                 get_string('viewtodate', 'data'),
                 $data->timeviewto,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
         ];
-        if ($data->assessed && ($data->assesstimestart != 0 || $data->assesstimefinish != 0) ) {
+        if ($data->assessed && ($data->assesstimestart != 0 || $data->assesstimefinish != 0)) {
             $datadatesettings['assesstimestart'] = new report_editdates_date_setting(
-                                    get_string('from'),
-                                    $data->assesstimestart,
-                                    self::DATETIME, false);
+                get_string('from'),
+                $data->assesstimestart,
+                self::DATETIME,
+                false
+            );
             $datadatesettings['assesstimefinish'] = new report_editdates_date_setting(
-                                    get_string('to'),
-                                    $data->assesstimefinish,
-                                    self::DATETIME, false);
+                get_string('to'),
+                $data->assesstimefinish,
+                self::DATETIME,
+                false
+            );
         }
         return $datadatesettings;
     }
@@ -76,18 +82,23 @@ class report_editdates_mod_data_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['timeavailablefrom'] != 0 && $dates['timeavailableto'] != 0
-                && $dates['timeavailableto'] < $dates['timeavailablefrom']) {
+        if (
+            $dates['timeavailablefrom'] != 0 && $dates['timeavailableto'] != 0
+                && $dates['timeavailableto'] < $dates['timeavailablefrom']
+        ) {
             $errors['timeavailableto'] = get_string('assesstimefinish', 'report_editdates');
         }
-        if ($dates['timeviewfrom'] != 0 && $dates['timeviewto'] != 0
-                && $dates['timeviewto'] < $dates['timeviewfrom']) {
+        if (
+            $dates['timeviewfrom'] != 0 && $dates['timeviewto'] != 0
+                && $dates['timeviewto'] < $dates['timeviewfrom']
+        ) {
             $errors['timeviewto'] = get_string('assesstimefinish', 'report_editdates');
         }
-        if (isset($dates['assesstimestart']) && isset($dates['assesstimefinish']) &&
+        if (
+            isset($dates['assesstimestart']) && isset($dates['assesstimefinish']) &&
                 $dates['assesstimestart'] != 0 && $dates['assesstimefinish'] != 0 &&
-                $dates['assesstimefinish'] < $dates['assesstimestart']) {
-
+                $dates['assesstimefinish'] < $dates['assesstimestart']
+        ) {
             $errors['assesstimefinish'] = get_string('assesstimefinish', 'report_editdates');
         }
         return $errors;

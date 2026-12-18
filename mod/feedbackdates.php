@@ -24,9 +24,7 @@
  * @copyright 2013 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_feedback_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_feedback_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -44,13 +42,15 @@ class report_editdates_mod_feedback_date_extractor
             'timeopen' => new report_editdates_date_setting(
                 get_string('feedbackopen', 'feedback'),
                 $feedback->timeopen,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
 
             'timeclose' => new report_editdates_date_setting(
                 get_string('feedbackclose', 'feedback'),
                 $feedback->timeclose,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
         ];
     }
@@ -58,8 +58,10 @@ class report_editdates_mod_feedback_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if (!empty($dates['timeopen']) && !empty($dates['timeclose']) &&
-                            $dates['timeclose'] < $dates['timeopen']) {
+        if (
+            !empty($dates['timeopen']) && !empty($dates['timeclose']) &&
+                            $dates['timeclose'] < $dates['timeopen']
+        ) {
             $errors['timeclose'] = get_string('timeclose', 'report_editdates');
         }
         return $errors;

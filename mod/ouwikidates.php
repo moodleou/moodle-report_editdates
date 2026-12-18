@@ -17,7 +17,7 @@
 defined('MOODLE_INTERNAL') || die;
 
 
-require_once($CFG->dirroot.'/mod/ouwiki/lib.php');
+require_once($CFG->dirroot . '/mod/ouwiki/lib.php');
 
 /**
  * Class report_editdates_mod_ouwiki_date_extractor
@@ -29,9 +29,7 @@ require_once($CFG->dirroot.'/mod/ouwiki/lib.php');
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_ouwiki_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_ouwiki_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -49,21 +47,26 @@ class report_editdates_mod_ouwiki_date_extractor
         return [
             'editbegin' => new report_editdates_date_setting(
                 get_string('editbegin', 'ouwiki'),
-                $mod->editbegin, self::DATETIME, true
+                $mod->editbegin,
+                self::DATETIME,
+                true
             ),
             'editend' => new report_editdates_date_setting(
                 get_string('editend', 'ouwiki'),
-                $mod->editend, self::DATETIME, true
+                $mod->editend,
+                self::DATETIME,
+                true
             ),
         ];
-
     }
 
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['editbegin'] != 0 && $dates['editend'] != 0
-                && $dates['editend'] < $dates['editbegin']) {
+        if (
+            $dates['editbegin'] != 0 && $dates['editend'] != 0
+                && $dates['editend'] < $dates['editbegin']
+        ) {
             $errors['editend'] = get_string('editend', 'report_editdates');
         }
         return $errors;

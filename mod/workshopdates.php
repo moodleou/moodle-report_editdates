@@ -16,7 +16,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-require_once($CFG->dirroot.'/mod/quiz/lib.php');
+require_once($CFG->dirroot . '/mod/quiz/lib.php');
 
 
 /**
@@ -29,9 +29,7 @@ require_once($CFG->dirroot.'/mod/quiz/lib.php');
  * @copyright 2013 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_workshop_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_workshop_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -48,19 +46,27 @@ class report_editdates_mod_workshop_date_extractor
         return [
             'submissionstart' => new report_editdates_date_setting(
                 get_string('submissionstart', 'workshop'),
-                $workshop->submissionstart, self::DATETIME, true
+                $workshop->submissionstart,
+                self::DATETIME,
+                true
             ),
             'submissionend' => new report_editdates_date_setting(
                 get_string('submissionend', 'workshop'),
-                $workshop->submissionend, self::DATETIME, true
+                $workshop->submissionend,
+                self::DATETIME,
+                true
             ),
             'assessmentstart' => new report_editdates_date_setting(
                 get_string('assessmentstart', 'workshop'),
-                $workshop->assessmentstart, self::DATETIME, true
+                $workshop->assessmentstart,
+                self::DATETIME,
+                true
             ),
             'assessmentend' => new report_editdates_date_setting(
                 get_string('assessmentend', 'workshop'),
-                $workshop->assessmentend, self::DATETIME, true
+                $workshop->assessmentend,
+                self::DATETIME,
+                true
             ),
         ];
     }
@@ -70,18 +76,24 @@ class report_editdates_mod_workshop_date_extractor
         $errors = [];
 
         // Check the phases borders are valid.
-        if ($dates['submissionstart'] > 0 && $dates['submissionend'] > 0 &&
-                $dates['submissionstart'] >= $dates['submissionend']) {
+        if (
+            $dates['submissionstart'] > 0 && $dates['submissionend'] > 0 &&
+                $dates['submissionstart'] >= $dates['submissionend']
+        ) {
             $errors['submissionend'] = get_string('submissionendbeforestart', 'mod_workshop');
         }
-        if ($dates['assessmentstart'] > 0 && $dates['assessmentend'] > 0 &&
-                $dates['assessmentstart'] >= $dates['assessmentend']) {
+        if (
+            $dates['assessmentstart'] > 0 && $dates['assessmentend'] > 0 &&
+                $dates['assessmentstart'] >= $dates['assessmentend']
+        ) {
             $errors['assessmentend'] = get_string('assessmentendbeforestart', 'mod_workshop');
         }
 
         // Check the phases do not overlap.
-        if (max($dates['submissionstart'], $dates['submissionend']) > 0 &&
-                max($dates['assessmentstart'], $dates['assessmentend']) > 0) {
+        if (
+            max($dates['submissionstart'], $dates['submissionend']) > 0 &&
+                max($dates['assessmentstart'], $dates['assessmentend']) > 0
+        ) {
             $phasesubmissionend = max($dates['submissionstart'], $dates['submissionend']);
             $phaseassessmentstart = min($dates['assessmentstart'], $dates['assessmentend']);
             if ($phaseassessmentstart == 0) {

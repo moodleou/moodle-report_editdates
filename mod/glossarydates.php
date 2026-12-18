@@ -24,9 +24,7 @@
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_glossary_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_glossary_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -41,17 +39,19 @@ class report_editdates_mod_glossary_date_extractor
     public function get_settings(cm_info $cm) {
         $mod = $this->mods[$cm->instance];
 
-        if ($mod->assessed && ( $mod->assesstimestart != 0 || $mod->assesstimefinish != 0) ) {
+        if ($mod->assessed && ( $mod->assesstimestart != 0 || $mod->assesstimefinish != 0)) {
             return [
                 'assesstimestart' => new report_editdates_date_setting(
                     get_string('from'),
                     $mod->assesstimestart,
-                    self::DATETIME, false
+                    self::DATETIME,
+                    false
                 ),
                 'assesstimefinish' => new report_editdates_date_setting(
                     get_string('to'),
                     $mod->assesstimefinish,
-                    self::DATETIME, false
+                    self::DATETIME,
+                    false
                 ),
             ];
         }
@@ -61,8 +61,10 @@ class report_editdates_mod_glossary_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['assesstimestart'] != 0 && $dates['assesstimefinish'] != 0
-                && $dates['assesstimefinish'] < $dates['assesstimestart']) {
+        if (
+            $dates['assesstimestart'] != 0 && $dates['assesstimefinish'] != 0
+                && $dates['assesstimefinish'] < $dates['assesstimestart']
+        ) {
             $errors['assesstimefinish'] = get_string('assesstimefinish', 'report_editdates');
         }
         return $errors;

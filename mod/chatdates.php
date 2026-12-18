@@ -24,9 +24,7 @@
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_chat_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_chat_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -44,7 +42,8 @@ class report_editdates_mod_chat_date_extractor
             'chattime' => new report_editdates_date_setting(
                 get_string('chattime', 'chat'),
                 $chat->chattime,
-                self::DATETIME, false
+                self::DATETIME,
+                false
             ),
         ];
     }

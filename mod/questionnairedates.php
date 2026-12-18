@@ -16,7 +16,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-require_once($CFG->dirroot.'/mod/questionnaire/lib.php');
+require_once($CFG->dirroot . '/mod/questionnaire/lib.php');
 
 
 /**
@@ -29,9 +29,7 @@ require_once($CFG->dirroot.'/mod/questionnaire/lib.php');
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_questionnaire_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_questionnaire_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -48,11 +46,15 @@ class report_editdates_mod_questionnaire_date_extractor
         return [
             'opendate' => new report_editdates_date_setting(
                 get_string('opendate', 'questionnaire'),
-                $mod->opendate, self::DATETIME, true
+                $mod->opendate,
+                self::DATETIME,
+                true
             ),
             'closedate' => new report_editdates_date_setting(
                 get_string('closedate', 'questionnaire'),
-                $mod->closedate, self::DATETIME, true
+                $mod->closedate,
+                self::DATETIME,
+                true
             ),
         ];
     }
@@ -60,8 +62,10 @@ class report_editdates_mod_questionnaire_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['opendate'] != 0 && $dates['closedate'] != 0
-                && $dates['closedate'] < $dates['opendate']) {
+        if (
+            $dates['opendate'] != 0 && $dates['closedate'] != 0
+                && $dates['closedate'] < $dates['opendate']
+        ) {
             $errors['closedate'] = get_string('closedate', 'report_editdates');
         }
         return $errors;
@@ -80,13 +84,13 @@ class report_editdates_mod_questionnaire_date_extractor
         foreach ($dates as $datetype => $datevalue) {
             $questionnaire->$datetype = $datevalue;
             if ($datevalue != 0) {
-                $property = 'use'.$datetype;
+                $property = 'use' . $datetype;
                 $questionnaire->$property = 1;
             }
         }
 
         // Method name to udpate the instance and associated events.
-        $methodname = $cm->modname.'_update_instance';
+        $methodname = $cm->modname . '_update_instance';
         // Calling the method.
         $methodname($questionnaire);
     }

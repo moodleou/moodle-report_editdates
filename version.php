@@ -24,10 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2025072300;
+$plugin->version   = 2026121800;
 $plugin->requires  = 2024042200;
 $plugin->component = 'report_editdates';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '3.1 for Moodle 4.4+';
+$plugin->release   = '3.2 for Moodle 5.3+';
+$plugin->supported = [404, 503];
 
 $plugin->outestssufficient = true;

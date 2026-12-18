@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
+// phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses -- Keep the legacy date extractor API in lib.php.
 
 /**
  * Simple class capturing the information needed to add
@@ -83,9 +84,9 @@ class report_editdates_date_setting {
  */
 abstract class report_editdates_mod_date_extractor {
     /** Constant for a date selector type. */
-    const DATE = 'date_selector';
+    public const DATE = 'date_selector';
     /** Constant for a date-time selector type. */
-    const DATETIME = 'date_time_selector';
+    public const DATETIME = 'date_time_selector';
     /** @var object the course database row. */
     protected $course;
     /**
@@ -134,7 +135,7 @@ abstract class report_editdates_mod_date_extractor {
         $filename = $CFG->dirroot . '/report/editdates/mod/' . $modname . 'dates.php';
         if (file_exists($filename)) {
             include_once($filename);
-            $classname = 'report_editdates_mod_'.$modname.'_date_extractor';
+            $classname = 'report_editdates_mod_' . $modname . '_date_extractor';
             if (class_exists($classname)) {
                 self::$moddateextractor[$modname] = new $classname($course);
                 return self::$moddateextractor[$modname];
@@ -200,9 +201,9 @@ abstract class report_editdates_mod_date_extractor {
  */
 abstract class report_editdates_block_date_extractor {
     /** Constant for a date selector type. */
-    const DATE = 'date_selector';
+    public const DATE = 'date_selector';
     /** Constant for a date-time selector type. */
-    const DATETIME = 'date_time_selector';
+    public const DATETIME = 'date_time_selector';
     /** @var object the course database row. */
     protected $course;
     /**
@@ -221,7 +222,7 @@ abstract class report_editdates_block_date_extractor {
      * @param object $course the course database row.
      * @param string $type the type of block to handle.
      */
-    public function __construct($course, $type="block_instance") {
+    public function __construct($course, $type = "block_instance") {
         $this->course = $course;
         $this->type = $type;
     }
@@ -251,7 +252,7 @@ abstract class report_editdates_block_date_extractor {
         $filename = $CFG->dirroot . '/report/editdates/blocks/' . $blockname . 'dates.php';
         if (file_exists($filename)) {
             include_once($filename);
-            $classname = 'report_editdates_block_'.$blockname.'_date_extractor';
+            $classname = 'report_editdates_block_' . $blockname . '_date_extractor';
             if (class_exists($classname)) {
                 self::$blockdateextractor[$blockname] = new $classname($course);
                 return self::$blockdateextractor[$blockname];
@@ -268,8 +269,10 @@ abstract class report_editdates_block_date_extractor {
     public function load_data() {
         global $DB;
         $coursecontext = context_course::instance($this->course->id);
-        $this->blocks = $DB->get_records('block_instances',
-                ['blockname' => $this->type, 'parentcontextid' => $coursecontext->id]);
+        $this->blocks = $DB->get_records(
+            'block_instances',
+            ['blockname' => $this->type, 'parentcontextid' => $coursecontext->id]
+        );
     }
 
     /**
@@ -307,12 +310,17 @@ abstract class report_editdates_block_date_extractor {
             $block->config->$name = $dates[$name];
         }
 
-        $DB->set_field('block_instances', 'configdata', base64_encode(serialize($block->config)),
-        ['id' => $block->instance->id]);
-
+        $DB->set_field(
+            'block_instances',
+            'configdata',
+            base64_encode(serialize($block->config)),
+            ['id' => $block->instance->id]
+        );
     }
 }
 
+
+// phpcs:enable PSR1.Classes.ClassDeclaration.MultipleClasses
 
 /**
  * This function extends the navigation with the report items
@@ -328,8 +336,14 @@ function report_editdates_extend_navigation_course($navigation, $course, $contex
         if ($activitytype = optional_param('activitytype', '', PARAM_PLUGIN)) {
             $url->param('activitytype', $activitytype);
         }
-        $navigation->add(get_string( 'editdates', 'report_editdates' ),
-                $url, navigation_node::TYPE_SETTING, null, 'editdates', new pix_icon('i/report', ''));
+        $navigation->add(
+            get_string('editdates', 'report_editdates'),
+            $url,
+            navigation_node::TYPE_SETTING,
+            null,
+            'editdates',
+            new pix_icon('i/report', '')
+        );
     }
 }
 
@@ -344,7 +358,7 @@ function report_editdates_page_type_list($pagetype, $parentcontext, $currentcont
     return [
         '*'                      => get_string('page-x', 'pagetype'),
         'report-*'               => get_string('page-report-x', 'pagetype'),
-        'report-editdates-index' => get_string('page-report-editdates-index',  'report_editdates'),
+        'report-editdates-index' => get_string('page-report-editdates-index', 'report_editdates'),
     ];
 }
 
@@ -390,9 +404,11 @@ function report_editdates_update_dates_by_section($courseid, array $sectionnums,
             }
 
             // Config date settings forced and this is one of the forced date setting.
-            if ( ($CFG->enablecompletion || $CFG->enableavailability)
+            if (
+                ($CFG->enablecompletion || $CFG->enableavailability)
                     && ($cm->completionexpected != 0 || $cm->availablefrom != 0
-                    || $cm->availableuntil != 0 ) ) {
+                    || $cm->availableuntil != 0 )
+            ) {
                 // Competionexpected is set for this module.
                 if ($cm->completionexpected != 0) {
                     $forceddatesettings[$cm->id]['completionexpected'] =
@@ -418,7 +434,7 @@ function report_editdates_update_dates_by_section($courseid, array $sectionnums,
                         // Loop through each setting and add to the array.
                         foreach ($cmdatesettings as $cmdatetype => $cmdatesetting) {
                             // Value should be updated only if this mod is enabled.
-                            if ($cmdatesetting->currentvalue != 0 ) {
+                            if ($cmdatesetting->currentvalue != 0) {
                                 $moddatesettings[$cm->id][$cmdatetype] =
                                 strtotime($offset, $cmdatesetting->currentvalue);
                             }
@@ -444,7 +460,7 @@ function report_editdates_update_dates_by_section($courseid, array $sectionnums,
 
         // Updating mod date settings.
         foreach ($moddatesettings as $cmid => $datesettings) {
-            $cm = $modinfo->get_cm($cmid);;
+            $cm = $modinfo->get_cm($cmid);
             $modname = $cm->modname;
 
             $modinstance = report_editdates_mod_data_date_extractor::make($cm->modname, $course);
@@ -453,7 +469,6 @@ function report_editdates_update_dates_by_section($courseid, array $sectionnums,
             }
         }
         $transaction->allow_commit();
-
     } catch (Exception $e) {
         $transaction->rollback($e);
     }

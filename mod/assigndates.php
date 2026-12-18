@@ -16,7 +16,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-require_once($CFG->dirroot.'/mod/assign/locallib.php');
+require_once($CFG->dirroot . '/mod/assign/locallib.php');
 
 
 /**
@@ -29,9 +29,7 @@ require_once($CFG->dirroot.'/mod/assign/locallib.php');
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_assign_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_assign_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -50,22 +48,26 @@ class report_editdates_mod_assign_date_extractor
             'allowsubmissionsfromdate' => new report_editdates_date_setting(
                 get_string('allowsubmissionsfromdate', 'assign'),
                 $assign->allowsubmissionsfromdate,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
             'duedate' => new report_editdates_date_setting(
                 get_string('duedate', 'assign'),
                 $assign->duedate,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
             'cutoffdate' => new report_editdates_date_setting(
                 get_string('cutoffdate', 'assign'),
                 $assign->cutoffdate,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
             'gradingduedate' => new report_editdates_date_setting(
                 get_string('gradingduedate', 'assign'),
                 $assign->gradingduedate,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
         ];
     }
@@ -73,8 +75,10 @@ class report_editdates_mod_assign_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['allowsubmissionsfromdate'] && $dates['duedate']
-                && $dates['duedate'] < $dates['allowsubmissionsfromdate']) {
+        if (
+            $dates['allowsubmissionsfromdate'] && $dates['duedate']
+                && $dates['duedate'] < $dates['allowsubmissionsfromdate']
+        ) {
             $errors['duedate'] = get_string('duedatevalidation', 'assign');
         }
 
@@ -86,8 +90,10 @@ class report_editdates_mod_assign_date_extractor
             $errors['gradingduedate'] = get_string('gradingdueduedatevalidation', 'assign');
         }
 
-        if ($dates['allowsubmissionsfromdate'] && $dates['gradingduedate'] &&
-            $dates['allowsubmissionsfromdate'] > $dates['gradingduedate']) {
+        if (
+            $dates['allowsubmissionsfromdate'] && $dates['gradingduedate'] &&
+            $dates['allowsubmissionsfromdate'] > $dates['gradingduedate']
+        ) {
             $errors['gradingduedate'] = get_string('gradingduefromdatevalidation', 'assign');
         }
         return $errors;
