@@ -24,9 +24,7 @@
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_forumng_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_forumng_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -44,37 +42,48 @@ class report_editdates_mod_forumng_date_extractor
 
         if ($forumng->ratingscale != 0) {
             $forumngdatesettings['ratingfrom'] = new report_editdates_date_setting(
-                                                    get_string('ratingfrom', 'forumng'),
-                                                    $forumng->ratingfrom,
-                                                    self::DATETIME, true);
+                get_string('ratingfrom', 'forumng'),
+                $forumng->ratingfrom,
+                self::DATETIME,
+                true
+            );
             $forumngdatesettings['ratinguntil'] = new report_editdates_date_setting(
-                                                    get_string('ratinguntil', 'forumng'),
-                                                    $forumng->ratinguntil,
-                                                    self::DATETIME, true);
+                get_string('ratinguntil', 'forumng'),
+                $forumng->ratinguntil,
+                self::DATETIME,
+                true
+            );
         }
 
         $forumngdatesettings['postingfrom'] = new report_editdates_date_setting(
-                                                    get_string('postingfrom', 'forumng'),
-                                                    $forumng->postingfrom,
-                                                    self::DATETIME, true);
+            get_string('postingfrom', 'forumng'),
+            $forumng->postingfrom,
+            self::DATETIME,
+            true
+        );
         $forumngdatesettings['postinguntil'] = new report_editdates_date_setting(
-                                                    get_string('postinguntil', 'forumng'),
-                                                    $forumng->postinguntil,
-                                                    self::DATETIME, true);
+            get_string('postinguntil', 'forumng'),
+            $forumng->postinguntil,
+            self::DATETIME,
+            true
+        );
         return $forumngdatesettings;
     }
 
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if (isset($dates['ratingfrom']) && isset($dates['ratinguntil'])
+        if (
+            isset($dates['ratingfrom']) && isset($dates['ratinguntil'])
                 && $dates['ratingfrom'] != 0 && $dates['ratinguntil'] != 0
-                && $dates['ratinguntil'] < $dates['ratingfrom']) {
-
+                && $dates['ratinguntil'] < $dates['ratingfrom']
+        ) {
             $errors['ratinguntil'] = get_string('timeuntil', 'report_editdates');
         }
-        if ($dates['postingfrom'] != 0 && $dates['postinguntil'] != 0
-                && $dates['postinguntil'] < $dates['postingfrom']) {
+        if (
+            $dates['postingfrom'] != 0 && $dates['postinguntil'] != 0
+                && $dates['postinguntil'] < $dates['postingfrom']
+        ) {
             $errors['postinguntil'] = get_string('timeuntil', 'report_editdates');
         }
         return $errors;

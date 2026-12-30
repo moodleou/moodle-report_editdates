@@ -16,7 +16,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-require_once($CFG->dirroot.'/mod/quiz/lib.php');
+require_once($CFG->dirroot . '/mod/quiz/lib.php');
 
 
 /**
@@ -29,9 +29,7 @@ require_once($CFG->dirroot.'/mod/quiz/lib.php');
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_quiz_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_quiz_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -48,11 +46,15 @@ class report_editdates_mod_quiz_date_extractor
         return [
             'timeopen' => new report_editdates_date_setting(
                 get_string('quizopen', 'quiz'),
-                $quiz->timeopen, self::DATETIME, true
+                $quiz->timeopen,
+                self::DATETIME,
+                true
             ),
             'timeclose' => new report_editdates_date_setting(
                 get_string('quizclose', 'quiz'),
-                $quiz->timeclose, self::DATETIME, true
+                $quiz->timeclose,
+                self::DATETIME,
+                true
             ),
         ];
     }
@@ -60,8 +62,10 @@ class report_editdates_mod_quiz_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['timeopen'] != 0 && $dates['timeclose'] != 0
-                && $dates['timeclose'] < $dates['timeopen']) {
+        if (
+            $dates['timeopen'] != 0 && $dates['timeclose'] != 0
+                && $dates['timeclose'] < $dates['timeopen']
+        ) {
             $errors['timeclose'] = get_string('timeclose', 'report_editdates');
         }
         return $errors;
@@ -84,6 +88,5 @@ class report_editdates_mod_quiz_date_extractor
 
         // Calling the update event method to change the calender evenrs accordingly.
         quiz_update_events($quiz);
-
     }
 }

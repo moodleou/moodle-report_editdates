@@ -24,9 +24,7 @@
  * @copyright 2013 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_nanogong_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_nanogong_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -45,12 +43,14 @@ class report_editdates_mod_nanogong_date_extractor
             'timeavailable' => new report_editdates_date_setting(
                 get_string('availabledate', 'mod_nanogong'),
                 $nanogong->timeavailable,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
             'timedue' => new report_editdates_date_setting(
                 get_string('duedate', 'mod_nanogong'),
                 $nanogong->timedue,
-                self::DATETIME, true
+                self::DATETIME,
+                true
             ),
         ];
     }
@@ -58,8 +58,10 @@ class report_editdates_mod_nanogong_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['timeavailable'] != 0 && $dates['timedue'] != 0 &&
-                $dates['timedue'] < $dates['timeavailable']) {
+        if (
+            $dates['timeavailable'] != 0 && $dates['timedue'] != 0 &&
+                $dates['timedue'] < $dates['timeavailable']
+        ) {
             $errors['timedue'] = get_string('deadline', 'report_editdates');
         }
         return $errors;

@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-require_once($CFG->libdir.'/formslib.php');
+require_once($CFG->libdir . '/formslib.php');
 require_once(dirname(__FILE__) . '/lib.php');
 
 
@@ -35,7 +35,6 @@ require_once(dirname(__FILE__) . '/lib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report_editdates_form extends moodleform {
-
     #[\Override]
     public function definition() {
         global $CFG, $DB, $PAGE;
@@ -126,9 +125,12 @@ class report_editdates_form extends moodleform {
                                 'class' => 'editdates_highlight',
                             ]
                         );
-                        $mform->addElement('static', '',
-                                get_string('hasrestrictedaccess', 'report_editdates', ($sectionname)),
-                                        $editsettingurltext);
+                        $mform->addElement(
+                            'static',
+                            '',
+                            get_string('hasrestrictedaccess', 'report_editdates', ($sectionname)),
+                            $editsettingurltext
+                        );
                         $iconmarkup = html_writer::tag(
                             'i',
                             '',
@@ -137,14 +139,14 @@ class report_editdates_form extends moodleform {
                                 'style' => 'margin: 4px;',
                             ]
                         );
-                        $timeline['section'.$sectionnum] = [
+                        $timeline['section' . $sectionnum] = [
                             'type' => 'section',
                             'name' => $sectionname,
                             'icon' => $iconmarkup,
                             'url' => $editsettingurl,
                             'restrict' => $section->availability,
-                            'color' => 'rgb(' . mt_rand( 0, 255 ) . ',' .
-                                mt_rand( 0, 255 ) . ',' . mt_rand( 0, 255 ) . ', .5)',
+                            'color' => 'rgb(' . mt_rand(0, 255) . ',' .
+                                mt_rand(0, 255) . ',' . mt_rand(0, 255) . ', .5)',
                         ];
                     }
                 } else {
@@ -156,9 +158,12 @@ class report_editdates_form extends moodleform {
                             'target' => '_blank',
                         ]
                     );
-                    $mform->addElement('static', '',
-                                       get_string('norestrictedaccess', 'report_editdates', ($sectionname)),
-                                       $editsettingurltext);
+                    $mform->addElement(
+                        'static',
+                        '',
+                        get_string('norestrictedaccess', 'report_editdates', ($sectionname)),
+                        $editsettingurltext
+                    );
                 }
             }
 
@@ -184,7 +189,7 @@ class report_editdates_form extends moodleform {
                     // Display activity name.
                     $iconmarkup = html_writer::empty_tag('img', [
                             'src' => $cm->get_icon_url(), 'class' => 'activityicon', 'alt' => '']);
-                    $stractivityname = html_writer::tag('strong' , $iconmarkup . ' ' . $cm->name . '<hr />');
+                    $stractivityname = html_writer::tag('strong', $iconmarkup . ' ' . $cm->name . '<hr />');
                     $mform->addElement('html', $stractivityname);
                     $isdateadded = false;
                     $timeline[$cm->id] = [
@@ -192,9 +197,9 @@ class report_editdates_form extends moodleform {
                         'name' => $cm->name,
                         'icon' => $iconmarkup,
                         'url' => new moodle_url('/course/modedit.php', ['update' => $cm->id]),
-                        'color' => 'rgb(' . mt_rand( 0, 255 ) . ',' .
-                            mt_rand( 0, 255 ) . ',' .
-                            mt_rand( 0, 255 ) . ', .5)',
+                        'color' => 'rgb(' . mt_rand(0, 255) . ',' .
+                            mt_rand(0, 255) . ',' .
+                            mt_rand(0, 255) . ', .5)',
                     ];
 
                     // Call get_settings method for the acitivity/module.
@@ -203,11 +208,15 @@ class report_editdates_form extends moodleform {
                     if ($mod && ($cmdatesettings = $mod->get_settings($cm))) {
                         // Added activity name on the form.
                         foreach ($cmdatesettings as $cmdatetype => $cmdatesetting) {
-                            $elname = 'date_mod_'.$cm->id.'_'.$cmdatetype;
-                            $mform->addElement($cmdatesetting->type, $elname,
-                                    $cmdatesetting->label, [
+                            $elname = 'date_mod_' . $cm->id . '_' . $cmdatetype;
+                            $mform->addElement(
+                                $cmdatesetting->type,
+                                $elname,
+                                $cmdatesetting->label,
+                                [
                                     'optional' => $cmdatesetting->isoptional,
-                                    'step' => $cmdatesetting->getstep]);
+                                'step' => $cmdatesetting->getstep]
+                            );
                             $mform->setDefault($elname, $cmdatesetting->currentvalue);
                             $timeline[$cm->id] = array_merge(
                                 $timeline[$cm->id],
@@ -226,8 +235,10 @@ class report_editdates_form extends moodleform {
 
                     // Completion tracking.
                     if ($coursehascompletion && isset($cm->completionexpected)) {
-                        $elname = 'date_mod_'.$cm->id.'_completionexpected';
-                        $mform->addElement('date_time_selector', $elname,
+                        $elname = 'date_mod_' . $cm->id . '_completionexpected';
+                        $mform->addElement(
+                            'date_time_selector',
+                            $elname,
                             get_string('completionexpected', 'completion'),
                             ['optional' => true]
                         );
@@ -262,9 +273,12 @@ class report_editdates_form extends moodleform {
                                         'class' => 'editdates_highlight',
                                     ]
                                 );
-                                $mform->addElement('static', '',
-                                        get_string('hasrestrictedaccess', 'report_editdates', ($cm->name)),
-                                                $editsettingurltext);
+                                $mform->addElement(
+                                    'static',
+                                    '',
+                                    get_string('hasrestrictedaccess', 'report_editdates', ($cm->name)),
+                                    $editsettingurltext
+                                );
                             }
                         } else {
                             $editsettingurl = new moodle_url('/course/modedit.php', ['update' => $cm->id]);
@@ -274,9 +288,12 @@ class report_editdates_form extends moodleform {
                                 ['href' => $editsettingurl->out(false), 'target' => '_blank']
                             );
                             if ($isdateadded) {
-                                $mform->addElement('static', 'modrestrict' . $cm->id,
-                                        get_string('norestrictedaccess', 'report_editdates', ($cm->name)),
-                                                $editsettingurltext);
+                                $mform->addElement(
+                                    'static',
+                                    'modrestrict' . $cm->id,
+                                    get_string('norestrictedaccess', 'report_editdates', ($cm->name)),
+                                    $editsettingurltext
+                                );
                             }
                         }
                     }
@@ -315,7 +332,7 @@ class report_editdates_form extends moodleform {
                         // Adding block's Title on page.
                         $mform->addElement('static', 'blocktitle', $blockobj->title);
                         foreach ($blockdatesettings as $blockdatetype => $blockdatesetting) {
-                            $elname = 'date_block_'.$block->id.'_'.$blockdatetype;
+                            $elname = 'date_block_' . $block->id . '_' . $blockdatetype;
                             // Add element.
                             $mform->addElement(
                                 $blockdatesetting->type,
@@ -349,7 +366,7 @@ class report_editdates_form extends moodleform {
             $mform->removeElement('buttonar');
         }
 
-        if ($config->timelinemax) { // Create timeline view.
+        if ($config->timelinemax) {
             $mform->closeHeaderBefore('timelineview');
             $mform->addElement('static', 'timelineview', '');
             $mform->addElement('html', self::render_timeline_view($timeline));
@@ -388,8 +405,10 @@ class report_editdates_form extends moodleform {
                 if ($cmsettings['1'] == 'mod') {
                     // Check if config date settings are forced
                     // and this is one of the forced date setting.
-                    if (($CFG->enableavailability || $CFG->enablecompletion )
-                            && in_array($cmsettings['3'], ['completionexpected', 'availablefrom', 'availableuntil'])) {
+                    if (
+                        ($CFG->enableavailability || $CFG->enablecompletion )
+                            && in_array($cmsettings['3'], ['completionexpected', 'availablefrom', 'availableuntil'])
+                    ) {
                         $forceddatesettings[$cmsettings['2']][$cmsettings['3']] = $value;
                     } else {
                         // It is module date setting.
@@ -406,10 +425,12 @@ class report_editdates_form extends moodleform {
             // Course module object.
             $cm = $cms[$modid];
             $moderrors = [];
-            if (isset($datesettings['availablefrom']) && isset($datesettings['availableuntil'])
+            if (
+                isset($datesettings['availablefrom']) && isset($datesettings['availableuntil'])
                     && $datesettings['availablefrom'] != 0 && $datesettings['availableuntil'] != 0
-                    && $datesettings['availablefrom'] > $datesettings['availableuntil'] ) {
-                $errors['date_mod_'.$modid.'_availableuntil'] =
+                    && $datesettings['availablefrom'] > $datesettings['availableuntil']
+            ) {
+                $errors['date_mod_' . $modid . '_availableuntil'] =
                     get_string('badavailabledates', 'condition');
             }
         }
@@ -424,7 +445,7 @@ class report_editdates_form extends moodleform {
                 $moderrors = $mod->validate_dates($cm, $datesettings);
                 if (!empty($moderrors)) {
                     foreach ($moderrors as $errorfield => $errorstr) {
-                        $errors['date_mod_'.$modid.'_'.$errorfield] = $errorstr;
+                        $errors['date_mod_' . $modid . '_' . $errorfield] = $errorstr;
                     }
                 }
             }
@@ -461,20 +482,21 @@ class report_editdates_form extends moodleform {
             $days = round($datediff / (60 * 60 * 24)) + 1; // Timeine view expanded by 1 day.
 
             $output .= '<div class="vertical-text-container">';
-            if ($days < ($config->timelinemax * 365)) { // Timeline day span visibility.
+            if ($days < ($config->timelinemax * 365)) {
                 $output .= '<table><tr style="height: 65px;">';
-                for ($d = 0; $d <= $days; $d++) { // Create timeline vertical header.
+                // Create the timeline's day headers.
+                for ($d = 0; $d <= $days; $d++) {
                     $date = usergetdate($first["time"] + ($d * (60 * 60 * 24)));
                     $output .= '<th class="vertical-text"><div><span>' .
                                     $date['mon'] . '/' . $date['mday'] . '/' . $date['year'] .
                                 '</span></div></th>';
                 }
                 $output .= '</tr><tr>';
-                for ($d = 0; $d <= $days; $d++) {  // Check day by day for activity.
+                for ($d = 0; $d <= $days; $d++) {
                     $date = usergetdate($first["time"] + ($d * (60 * 60 * 24)));
                     $style = $date["wday"] == 0 || $date["wday"] == 6 ? 'background: rgb(0,250,0,.1);' : '';
                     $output .= '<td style="' . $style . '">';
-                    foreach ($data as $item) {  // Check each item to see if it occurs on the day.
+                    foreach ($data as $item) {
                         $current = usergetdate($item["time"]);
                         if ($current["year"] . $current["yday"] == $date["year"] . $date["yday"]) {
                             $output .= '<a target="_blank" class="timelineitem" style="background:' . $item["color"] . '" ' .
@@ -506,7 +528,8 @@ class report_editdates_form extends moodleform {
         // Find earliest and latest date.
         foreach ($data as $mod) {
             foreach ($mod as $key => $value) {
-                if ($key == "restrict") { // Process restriction dates.
+                if ($key == "restrict") {
+                    // Process restriction dates.
                     $objects = json_decode($value);
                     foreach ($objects->c as $obj) {
                         if (property_exists($obj, 't') && is_numeric($obj->t) && $obj->t > 0) {

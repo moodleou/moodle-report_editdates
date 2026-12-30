@@ -31,8 +31,12 @@ function xmldb_report_editdates_install() {
     // new cloned capabilities, and transfer the old permissions.
     if ($DB->record_exists('role_capabilities', ['capability' => 'coursereport/editdates:view'])) {
         $DB->delete_records('role_capabilities', ['capability' => 'report/editdates:view']);
-        $DB->set_field('role_capabilities', 'capability', 'report/editdates:view',
-                ['capability' => 'coursereport/editdates:view']);
+        $DB->set_field(
+            'role_capabilities',
+            'capability',
+            'report/editdates:view',
+            ['capability' => 'coursereport/editdates:view']
+        );
     }
 
     // This is a hack which is needed for cleanup of original coursereport_completion stuff.
@@ -40,7 +44,10 @@ function xmldb_report_editdates_install() {
     capabilities_cleanup('coursereport_editdates');
 
     // Update existing block page patterns.
-    $DB->set_field('block_instances', 'pagetypepattern', 'report-editdates-index',
-            ['pagetypepattern' => 'course-report-editdates-index']);
+    $DB->set_field(
+        'block_instances',
+        'pagetypepattern',
+        'report-editdates-index',
+        ['pagetypepattern' => 'course-report-editdates-index']
+    );
 }
-

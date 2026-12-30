@@ -22,7 +22,6 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-
 require_once(dirname(__FILE__) . '/../../config.php');
 require_once(dirname(__FILE__) . '/form.php');
 use core\report_helper;
@@ -91,7 +90,6 @@ $returnurl = new moodle_url('/course/view.php', ['id' => $id]);
 if ($mform->is_cancelled()) {
     // Redirect to course view page if form is cancelled.
     redirect($returnurl);
-
 } else if ($data = $mform->get_data()) {
     // Process submitted data.
 
@@ -124,10 +122,12 @@ if ($mform->is_cancelled()) {
                         if (has_capability('moodle/course:manageactivities', $modcontext)) {
                             // Check if config date settings are forced
                             // and this is one of the forced date setting.
-                            if (($CFG->enablecompletion || $CFG->enableavailability)
+                            if (
+                                ($CFG->enablecompletion || $CFG->enableavailability)
                                     && ($cmsettings['3'] == "completionexpected"
                                     || $cmsettings['3'] == "availablefrom"
-                                    || $cmsettings['3'] == "availableuntil") ) {
+                                    || $cmsettings['3'] == "availableuntil")
+                            ) {
                                 $forceddatesettings[$cmsettings['2']][$cmsettings['3']] = $value;
                             } else {
                                 // Module date setting.
@@ -194,15 +194,16 @@ if ($mform->is_cancelled()) {
     }
 
     // Update block date settings.
-    $courseblocks = $DB->get_records("block_instances",
-        ['parentcontextid' => $coursecontext->id]);
+    $courseblocks = $DB->get_records(
+        "block_instances",
+        ['parentcontextid' => $coursecontext->id]
+    );
     foreach ($blockdatesettings as $blockid => $datesettings) {
         $block = $courseblocks[$blockid];
 
         $blockobj = block_instance($block->blockname, $block, $PAGE);
 
         if ($blockobj->user_can_edit()) {
-
             $blockdatextrator =
             report_editdates_block_date_extractor::make($block->blockname, $course);
             if ($blockdatextrator) {
@@ -224,11 +225,12 @@ $select->set_help_icon('activitytypefilter', 'report_editdates');
 
 // Making log entry.
 $event = \report_editdates\event\report_viewed::create(
-    ['context' => $coursecontext, 'other' => ['activitytype' => $activitytype]]);
+    ['context' => $coursecontext, 'other' => ['activitytype' => $activitytype]]
+);
 $event->trigger();
 
 // Set page title and page heading.
-$PAGE->set_title($course->shortname .': '. get_string('editdates' , 'report_editdates'));
+$PAGE->set_title($course->shortname . ': ' . get_string('editdates', 'report_editdates'));
 $PAGE->set_heading($course->fullname);
 
 // Displaying the page.

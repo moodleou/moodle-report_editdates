@@ -24,9 +24,7 @@
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_forum_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_forum_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -43,22 +41,30 @@ class report_editdates_mod_forum_date_extractor
 
         $fields = [];
         $fields['duedate'] = new report_editdates_date_setting(
-                                           get_string('duedate', 'forum'),
-                                           $forum->duedate,
-                                           self::DATETIME, true);
+            get_string('duedate', 'forum'),
+            $forum->duedate,
+            self::DATETIME,
+            true
+        );
         $fields['cutoffdate'] = new report_editdates_date_setting(
-                                              get_string('cutoffdate', 'forum'),
-                                              $forum->cutoffdate,
-                                              self::DATETIME, true);
+            get_string('cutoffdate', 'forum'),
+            $forum->cutoffdate,
+            self::DATETIME,
+            true
+        );
         if ($forum->assessed) {
             $fields['assesstimestart'] = new report_editdates_date_setting(
-                                             get_string('assesstimefrom', 'report_editdates'),
-                                             $forum->assesstimestart,
-                                             self::DATETIME, true);
+                get_string('assesstimefrom', 'report_editdates'),
+                $forum->assesstimestart,
+                self::DATETIME,
+                true
+            );
             $fields['assesstimefinish'] = new report_editdates_date_setting(
-                                              get_string('assesstimeto', 'report_editdates'),
-                                              $forum->assesstimefinish,
-                                              self::DATETIME, true);
+                get_string('assesstimeto', 'report_editdates'),
+                $forum->assesstimefinish,
+                self::DATETIME,
+                true
+            );
         }
         return $fields;
     }
@@ -67,8 +73,10 @@ class report_editdates_mod_forum_date_extractor
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
         $forum = $this->mods[$cm->instance];
-        if ($forum->assessed && $dates['assesstimestart'] != 0 && $dates['assesstimefinish'] != 0 &&
-                $dates['assesstimefinish'] < $dates['assesstimestart']) {
+        if (
+            $forum->assessed && $dates['assesstimestart'] != 0 && $dates['assesstimefinish'] != 0 &&
+                $dates['assesstimefinish'] < $dates['assesstimestart']
+        ) {
             $errors['assesstimefinish'] = get_string('assesstimefinish', 'report_editdates');
         }
 

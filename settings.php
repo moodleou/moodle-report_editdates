@@ -25,7 +25,6 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
-
     $options = [
         0 => get_string('timelinedonotshow', 'report_editdates'),
         1 => 1,
@@ -34,9 +33,11 @@ if ($ADMIN->fulltree) {
         4 => 4,
         5 => 5,
     ];
-    $settings->add(new admin_setting_configselect('report_editdates/timelinemax',
-            get_string('timelinemax', 'report_editdates'),
-            get_string('timelinemaxdesc', 'report_editdates'),
-            3,
-            $options));
+    $settings->add(new admin_setting_configselect(
+        'report_editdates/timelinemax',
+        get_string('timelinemax', 'report_editdates'),
+        get_string('timelinemaxdesc', 'report_editdates'),
+        3,
+        $options
+    ));
 }

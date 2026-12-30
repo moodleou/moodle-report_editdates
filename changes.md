@@ -1,5 +1,9 @@
 # Change log for the Edit dates report
 
+## Changes in 3.2
+
+* Added compatibility with Moodle 5.3.
+
 ## Changes in 3.1
 
 * This version is compatible with Moodle 5.0.

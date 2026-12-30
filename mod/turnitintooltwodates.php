@@ -24,9 +24,7 @@
  * @copyright 2016 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_turnitintooltwo_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_turnitintooltwo_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -48,17 +46,23 @@ class report_editdates_mod_turnitintooltwo_date_extractor
             $elems["startdate$id"] = new report_editdates_date_setting(
                 $part->partname . " " . "Start Date",
                 $part->dtstart,
-                self::DATETIME, false, 5
+                self::DATETIME,
+                false,
+                5
             );
             $elems["duedate$id"] = new report_editdates_date_setting(
                 $part->partname . " " . "Due Date",
                 $part->dtdue,
-                self::DATETIME, false, 5
+                self::DATETIME,
+                false,
+                5
             );
             $elems["postdate$id"] = new report_editdates_date_setting(
                 $part->partname . " " . "Post Date",
                 $part->dtpost,
-                self::DATETIME, false, 5
+                self::DATETIME,
+                false,
+                5
             );
         }
 
@@ -78,7 +82,8 @@ class report_editdates_mod_turnitintooltwo_date_extractor
             if ($dates["duedate$id"] > $dates["postdate$id"]) {
                 $errors["postdate$id"] = "Post date cannot be before duedate";
             }
-            if ($now->getTimestamp() - $dates["startdate$id"] > 31536000) { // Start date cannot be more than 1 year in the past.
+            // The start date cannot be more than one year in the past.
+            if ($now->getTimestamp() - $dates["startdate$id"] > 31536000) {
                 $errors["startdate$id"] = "Start date is more than one year ago";
             }
         }
@@ -100,7 +105,7 @@ class report_editdates_mod_turnitintooltwo_date_extractor
             $result = $DB->update_record('turnitintooltwo_parts', $update);
         }
 
-        require_once($CFG->dirroot."/mod/turnitintooltwo/turnitintooltwo_assignment.class.php");
+        require_once($CFG->dirroot . "/mod/turnitintooltwo/turnitintooltwo_assignment.class.php");
         $tii = new turnitintooltwo_assignment($cm->instance);
         $tii->edit_moodle_assignment(); // Sync changes to TII / Gradebook / Calendar.
     }

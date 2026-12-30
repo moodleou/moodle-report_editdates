@@ -16,7 +16,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-require_once($CFG->dirroot.'/mod/zoom/locallib.php');
+require_once($CFG->dirroot . '/mod/zoom/locallib.php');
 
 
 /**
@@ -29,9 +29,7 @@ require_once($CFG->dirroot.'/mod/zoom/locallib.php');
  * @copyright 2014 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_zoom_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_zoom_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -52,7 +50,9 @@ class report_editdates_mod_zoom_date_extractor
             return [
                 'starttime' => new report_editdates_date_setting(
                     get_string('meeting_time', 'zoom'),
-                    $zoom->start_time, self::DATETIME, false
+                    $zoom->start_time,
+                    self::DATETIME,
+                    false
                 ),
             ];
         }
@@ -65,8 +65,10 @@ class report_editdates_mod_zoom_date_extractor
 
         if (empty($zoom->recurring)) {
             // Only report a validation error if the user actually changed the time.
-            if ($dates['starttime'] != $zoom->start_time
-                    && $dates['starttime'] < strtotime('today')) {
+            if (
+                $dates['starttime'] != $zoom->start_time
+                    && $dates['starttime'] < strtotime('today')
+            ) {
                 $errors['starttime'] = get_string('err_start_time_past', 'zoom');
             }
         }

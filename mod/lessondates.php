@@ -24,9 +24,7 @@
  * @copyright 2012 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_mod_lesson_date_extractor
-        extends report_editdates_mod_date_extractor {
-
+class report_editdates_mod_lesson_date_extractor extends report_editdates_mod_date_extractor {
     /**
      * Constructor.
      *
@@ -44,11 +42,15 @@ class report_editdates_mod_lesson_date_extractor
         return [
             'available' => new report_editdates_date_setting(
                 get_string('available', 'lesson'),
-                $mod->available, self::DATETIME, true
+                $mod->available,
+                self::DATETIME,
+                true
             ),
             'deadline' => new report_editdates_date_setting(
                 get_string('deadline', 'lesson'),
-                $mod->deadline, self::DATETIME, true
+                $mod->deadline,
+                self::DATETIME,
+                true
             ),
         ];
     }
@@ -56,8 +58,10 @@ class report_editdates_mod_lesson_date_extractor
     #[\Override]
     public function validate_dates(cm_info $cm, array $dates) {
         $errors = [];
-        if ($dates['available'] != 0 && $dates['deadline'] != 0
-                && $dates['deadline'] < $dates['available']) {
+        if (
+            $dates['available'] != 0 && $dates['deadline'] != 0
+                && $dates['deadline'] < $dates['available']
+        ) {
             $errors['deadline'] = get_string('deadline', 'report_editdates');
         }
         return $errors;

@@ -21,7 +21,14 @@ Install from the Moodle plugins database
 
 ### Install using git
 
-Or you can install using git. Type this commands in the root of your Moodle install
+Run the commands below from the root of your Moodle installation.
+
+For Moodle 5.1 and later:
+
+    git clone https://github.com/moodleou/moodle-report_editdates.git public/report/editdates
+    echo '/public/report/editdates/' >> .git/info/exclude
+
+For Moodle 5.0 and earlier:
 
     git clone https://github.com/moodleou/moodle-report_editdates.git report/editdates
     echo '/report/editdates/' >> .git/info/exclude

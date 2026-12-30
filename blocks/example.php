@@ -31,8 +31,7 @@
  * @copyright 2011 The Open University
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class report_editdates_block_html_date_extractor  extends report_editdates_block_date_extractor {
-
+class report_editdates_block_html_date_extractor extends report_editdates_block_date_extractor {
     /**
      * Constructor.
      * @param object $course course settings from the DB.
@@ -51,7 +50,9 @@ class report_editdates_block_html_date_extractor  extends report_editdates_block
                 'title' => new report_editdates_date_setting(
                     get_string('availabledate', 'assignment'),
                     $block->title,
-                    self::DATETIME, false, 5
+                    self::DATETIME,
+                    false,
+                    5
                 ),
             ];
         }
@@ -60,7 +61,7 @@ class report_editdates_block_html_date_extractor  extends report_editdates_block
     #[\Override]
     public function validate_dates(block_base $block, array $dates) {
         $errors = [];
-        if ($dates['title'] == 0 ) {
+        if ($dates['title'] == 0) {
             $errors['title'] = get_string('datemustnotzero', 'report_editdates');
         }
         return $errors;
